@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MentorMind AI</title>
+<style>
+body {font-family: Arial; background:#0f172a; color:white; text-align:center;}
+.card {background:#1e293b; margin:20px auto; padding:20px; width:80%; border-radius:10px;}
+button {padding:10px 20px; background:#38bdf8; border:none; cursor:pointer;}
+.progress {background:#334155; height:20px; border-radius:10px;}
+.progress-bar {height:20px; background:#22c55e; border-radius:10px;}
+</style>
+</head>
+<body>
+
+<h1>MentorMind AI</h1>
+<p>Adaptive AI Tutor with Concept Gap Detection</p>
+
+<div class="card">
+<h2>AI Tutor</h2>
+<textarea id="question" style="width:80%;height:80px;"></textarea><br><br>
+<button onclick="answer()">Ask AI</button>
+<p id="response"></p>
+</div>
+
+<div class="card">
+<h2>Concept Mastery</h2>
+<p>Recursion</p>
+<div class="progress">
+<div id="recursionBar" class="progress-bar" style="width:60%"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Academic Risk</h2>
+<p id="risk">Medium Risk in Data Structures</p>
+</div>
+
+<script>
+let recursion = 60;
+
+function answer() {
+let q = document.getElementById("question").value.toLowerCase();
+
+if(q.includes("recursion")) {
+document.getElementById("response").innerText =
+"Recursion is when a function calls itself.";
+recursion += 10;
+if(recursion > 100) recursion = 100;
+document.getElementById("recursionBar").style.width =
+recursion + "%";
+}
+
+if(recursion < 50) {
+document.getElementById("risk").innerText =
+"High Risk in Data Structures";
+}
+}
+</script>
+
+</body>
+</html>
